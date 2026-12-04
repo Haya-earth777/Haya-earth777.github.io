@@ -11,7 +11,7 @@ interface Props {
   noindex?: boolean;
 }
 const { title = profile.name, noindex = false } = Astro.props;
-const description = `${profile.name}の自己紹介サイト。主にSaaSの開発に携わるフルスタックエンジニアです。`;
+const description = `${profile.name}の自己紹介サイト。フルスタックのWebエンジニアです。`;
 const site = Astro.site?.toString() ?? '/';
 const ogImage = new URL('og.png', site).toString();
 ---
