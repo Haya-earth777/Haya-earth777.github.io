@@ -1,5 +1,5 @@
 ---
-// 画面の上に固定する目次と、印刷・テーマ切り替えのボタン
+// 画面の上に浮かぶ目次。いま見ている項目へ、下地（.nav-pill）がすべるように動く（位置は main.ts が決める）
 const links = [
   { href: '#h-works', label: '職歴' },
   { href: '#h-tools', label: 'スキル' },
@@ -7,18 +7,21 @@ const links = [
   { href: '#h-contact', label: '連絡先' },
 ];
 ---
-<div class="sticky top-0 z-10 -mx-8 px-8 pt-[env(safe-area-inset-top,0px)] bg-bg border-b border-line tab:-mx-5 tab:px-5 sp:-mx-4 sp:px-4 print:hidden">
-  <div class="max-w-[1120px] mx-auto h-[56px] flex items-center justify-between gap-3">
+<div class="nav-wrap sticky top-[calc(env(safe-area-inset-top,0px)+12px)] z-10 mt-3 flex justify-center pointer-events-none print:hidden">
+  <div class="nav-bar pointer-events-auto flex items-center gap-1 h-[52px] p-[7px] rounded-full border border-line">
+    <a class="flex-none block w-9 h-9 mr-1.5 rounded-full overflow-hidden shadow-[0_0_0_1px_var(--color-line)] [transition:transform_.35s_var(--ease-soft)] fine:hover:[transform:rotate(-8deg)_scale(1.06)] sp:mr-0.5 max-[374px]:hidden" href="#" aria-label="ページの先頭へ" data-totop><img class="block w-full h-full object-cover" src="avatar.jpg" alt="" width="36" height="36" /></a>
     <nav aria-label="目次">
-      <ul class="list-none m-0 p-0 flex gap-6 sp:gap-4">
+      <ul class="relative list-none m-0 p-0 flex">
+        <li class="nav-pill" aria-hidden="true"></li>
         {links.map((l) => (
-          <li><a class="block py-2 text-[14px] font-bold text-muted whitespace-nowrap border-b-2 border-transparent [transition:color_.2s,border-color_.2s] fine:hover:text-fg aria-[current=true]:text-fg aria-[current=true]:border-accent sp:text-[13.5px]" href={l.href} data-nav>{l.label}</a></li>
+          <li class="relative"><a class="flex items-center h-9 px-[18px] rounded-full text-[14px] font-bold leading-none text-muted whitespace-nowrap [transition:color_.3s] fine:hover:text-fg aria-[current=true]:text-bg sp:px-[10px] sp:text-[13.5px] max-[339px]:px-[7px]" href={l.href} data-nav>{l.label}</a></li>
         ))}
       </ul>
     </nav>
-    <div class="flex items-center gap-2">
+    <span class="flex-none w-px h-5 mx-1.5 bg-line sp:mx-0.5" aria-hidden="true"></span>
+    <div class="flex items-center">
         <button
-          data-magnet class="w-[36px] h-[36px] rounded-full border border-line bg-transparent text-fg cursor-pointer grid place-items-center [transition:border-color_.2s,transform_.2s_var(--ease-soft)] hover:border-fg active:[transform:scale(.9)]"
+          data-magnet class="max-[339px]:hidden w-[36px] h-[36px] sp:w-[34px] sp:h-[34px] rounded-full border border-transparent bg-transparent text-fg cursor-pointer grid place-items-center [transition:border-color_.2s,transform_.2s_var(--ease-soft)] fine:hover:bg-accent-soft active:[transform:scale(.9)]"
           id="print-btn"
           type="button"
           aria-label="印刷・PDFで保存"
@@ -27,7 +30,7 @@ const links = [
           <svg class="ic w-[17px] h-[17px]" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7z" /></svg>
         </button>
         <button
-          data-magnet class="theme w-[36px] h-[36px] rounded-full border border-line bg-transparent text-fg cursor-pointer grid place-items-center [transition:border-color_.2s,transform_.2s_var(--ease-soft)] hover:border-fg active:[transform:scale(.9)] [&.spin_svg]:animate-[themeSpin_.6s_var(--ease-soft)]"
+          data-magnet class="theme w-[36px] h-[36px] sp:w-[34px] sp:h-[34px] rounded-full border border-transparent bg-transparent text-fg cursor-pointer grid place-items-center [transition:border-color_.2s,transform_.2s_var(--ease-soft)] fine:hover:bg-accent-soft active:[transform:scale(.9)] [&.spin_svg]:animate-[themeSpin_.6s_var(--ease-soft)]"
           id="theme-btn"
           type="button"
           aria-label="ライトとダークを切り替える"

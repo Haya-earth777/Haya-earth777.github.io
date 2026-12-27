@@ -95,6 +95,21 @@
   @media (hover: none), (pointer: coarse) {
     .progress { display: none !important; }
   }
+  /* 上に浮かぶ目次。背景を透かしてぼかす（対応していないブラウザでは、ほぼ不透明の背景になる） */
+  .nav-bar {
+    background: color-mix(in srgb, var(--color-card) 92%, transparent);
+    box-shadow: 0 10px 30px -12px rgb(0 0 0 / .22), 0 2px 6px -2px rgb(0 0 0 / .08);
+    animation: navIn .8s var(--ease-soft) .3s both;
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .nav-bar { background: color-mix(in srgb, var(--color-card) 70%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); }
+  }
+  .nav-pill {
+    position: absolute; left: 0; top: 0; height: 100%; width: var(--w, 0px); border-radius: 999px; background: var(--color-fg);
+    transform: translateX(var(--x, 0px)) scale(.7); opacity: 0;
+    transition: transform .5s cubic-bezier(.3, 1.3, .5, 1), width .5s cubic-bezier(.3, 1.3, .5, 1), opacity .25s;
+  }
+  .nav-pill.on { transform: translateX(var(--x, 0px)) scale(1); opacity: 1; }
   /* スクロールで表示（JavaScript が、最初の画面より下にある要素にだけ付ける） */
   .pre { opacity: 0; transform: translateY(36px); }
   .reveal { transition: opacity 1s var(--ease-soft), transform 1s var(--ease-soft); }
@@ -162,6 +177,7 @@
   .draw-t.drawn::before, .draw-b.drawn::after { transform: scaleX(0); }
 }
 
+@keyframes navIn { from { opacity: 0; transform: translateY(-24px) scale(.94); } }
 @keyframes grow { to { transform: scaleX(1); } }
 @keyframes rise { from { transform: translateY(105%); } }
 @keyframes wave { 35% { transform: translateY(-.09em); } }

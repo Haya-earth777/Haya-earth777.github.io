@@ -37,10 +37,10 @@ export interface Highlight {
 }
 
 export const highlights: Highlight[] = [
-  { label: '実務経験', value: '約4年', text: '本業はSaaS企業2社、副業は4件' },
-  { label: '開発リード', value: '2・3名', text: '新規機能を要件定義から担当' },
-  { label: '処理の高速化', value: '5秒', text: '1分半で止まっていた16万件の処理' },
-  { label: 'AI機能の実装', value: '2件', text: 'Anthropic APIとGemini APIを利用' },
+  { label: '開発リード', value: '要件定義 〜 運用', text: '新規機能の設計・進捗管理・レビュー' },
+  { label: '性能改善', value: '1分半 → 5秒', text: 'タイムアウトしていた16万件の処理' },
+  { label: 'AI機能の実装', value: 'URL取り込み・画像生成', text: 'Anthropic API・Gemini API' },
+  { label: '採用・育成', value: '面談 〜 メンター', text: '一次面接、オンボーディングの設計' },
 ];
 
 export interface Social extends Brand {

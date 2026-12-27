@@ -315,7 +315,7 @@ const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')]
 navLinks.forEach(({ link, section }) => {
   link.addEventListener('click', (e) => {
     e.preventDefault();
-    const top = section.getBoundingClientRect().top + scrollY - 56;
+    const top = section.getBoundingClientRect().top + scrollY - 40;
     scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
     history.replaceState(null, '', link.hash);
   });
@@ -324,8 +324,14 @@ if ('IntersectionObserver' in window) {
   // 画面の上から 3 割の位置にあるセクションを「いま見ている」とみなす。いちばん下まで来たら、最後の項目にする
   let currentSection: Element | undefined;
   let atEnd = false;
+  const pill = document.querySelector<HTMLElement>('.nav-pill');
   const mark = () => {
     const on = atEnd ? navLinks.at(-1) : navLinks.find((n) => n.section === currentSection);
+    if (on && pill) {
+      pill.style.setProperty('--x', `${on.link.offsetParent instanceof HTMLElement ? on.link.offsetParent.offsetLeft : 0}px`);
+      pill.style.setProperty('--w', `${on.link.offsetWidth}px`);
+    }
+    pill?.classList.toggle('on', Boolean(on));
     navLinks.forEach((n) => (n === on ? n.link.setAttribute('aria-current', 'true') : n.link.removeAttribute('aria-current')));
   };
   const nio = new IntersectionObserver(
@@ -339,6 +345,8 @@ if ('IntersectionObserver' in window) {
     { rootMargin: '-30% 0px -70% 0px' },
   );
   navLinks.forEach((n) => nio.observe(n.section));
+  // 画面の幅が変わると文字の大きさも変わるので、下地の位置を合わせ直す
+  addEventListener('resize', mark);
   const footer = document.querySelector('footer');
   if (footer) {
     new IntersectionObserver(([en]) => {
