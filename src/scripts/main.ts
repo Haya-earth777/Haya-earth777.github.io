@@ -306,3 +306,44 @@ if (copyBtn && email && state) {
     }, 1800);
   });
 }
+
+// 固定した目次。なめらかに移動し、いま見ているセクションに印を付ける
+const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')].flatMap((link) => {
+  const section = document.querySelector<HTMLElement>(link.getAttribute('href') ?? '')?.closest<HTMLElement>('section');
+  return section ? [{ link, section }] : [];
+});
+navLinks.forEach(({ link, section }) => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const top = section.getBoundingClientRect().top + scrollY - 56;
+    scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', link.hash);
+  });
+});
+if ('IntersectionObserver' in window) {
+  // 画面の上から 3 割の位置にあるセクションを「いま見ている」とみなす。いちばん下まで来たら、最後の項目にする
+  let currentSection: Element | undefined;
+  let atEnd = false;
+  const mark = () => {
+    const on = atEnd ? navLinks.at(-1) : navLinks.find((n) => n.section === currentSection);
+    navLinks.forEach((n) => (n === on ? n.link.setAttribute('aria-current', 'true') : n.link.removeAttribute('aria-current')));
+  };
+  const nio = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) currentSection = en.target;
+        else if (currentSection === en.target) currentSection = undefined;
+      });
+      mark();
+    },
+    { rootMargin: '-30% 0px -70% 0px' },
+  );
+  navLinks.forEach((n) => nio.observe(n.section));
+  const footer = document.querySelector('footer');
+  if (footer) {
+    new IntersectionObserver(([en]) => {
+      atEnd = en.isIntersecting;
+      mark();
+    }, { threshold: 0.9 }).observe(footer);
+  }
+}

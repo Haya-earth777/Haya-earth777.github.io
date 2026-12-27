@@ -1,0 +1,30 @@
+---
+// 画面の上に固定する目次と、テーマ切り替えのボタン
+const links = [
+  { href: '#h-works', label: '職歴' },
+  { href: '#h-tools', label: 'スキル' },
+  { href: '#h-acts', label: '活動' },
+  { href: '#h-contact', label: '連絡先' },
+];
+---
+<div class="sticky top-0 z-10 -mx-8 px-8 pt-[env(safe-area-inset-top,0px)] bg-bg border-b border-line tab:-mx-5 tab:px-5 sp:-mx-4 sp:px-4">
+  <div class="max-w-[1120px] mx-auto h-[56px] flex items-center justify-between gap-3">
+    <nav aria-label="目次">
+      <ul class="list-none m-0 p-0 flex gap-6 sp:gap-4">
+        {links.map((l) => (
+          <li><a class="block py-2 text-[14px] font-bold text-muted whitespace-nowrap border-b-2 border-transparent [transition:color_.2s,border-color_.2s] fine:hover:text-fg aria-[current=true]:text-fg aria-[current=true]:border-accent sp:text-[13.5px]" href={l.href} data-nav>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+        <button
+          data-magnet class="theme w-[36px] h-[36px] rounded-full border border-line bg-transparent text-fg cursor-pointer grid place-items-center [transition:border-color_.2s,transform_.2s_var(--ease-soft)] hover:border-fg active:[transform:scale(.9)] [&.spin_svg]:animate-[themeSpin_.6s_var(--ease-soft)]"
+          id="theme-btn"
+          type="button"
+          aria-label="ライトとダークを切り替える"
+        >
+          <svg class="w-[18px] h-[18px] mode-dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+          <svg class="w-[18px] h-[18px] hidden mode-dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        </button>    </div>
+  </div>
+</div>
