@@ -26,9 +26,6 @@ export const profile = {
   email: 'haya.earth777.dev@gmail.com',
 } as const;
 
-/** 活動の一覧の下に出す、ほかの記事へのリンク */
-export const moreArticles = { label: 'Zennの記事一覧', url: 'https://zenn.dev/haya_tech' } as const;
-
 /** 紹介文の下に並べる、ひと目で伝えたい担当領域 */
 export interface Highlight {
   label: string;
