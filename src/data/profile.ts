@@ -45,7 +45,7 @@ export type SkillRow =
 
 export const skills: SkillRow[] = [
   { label: 'バックエンド', kind: 'chips', items: [{ name: 'Ruby' }, { name: 'Ruby on Rails' }, { name: 'TypeScript' }] },
-  { label: 'フロントエンド', kind: 'chips', items: [{ name: 'TypeScript' }, { name: 'JavaScript' }, { name: 'HTML' }, { name: 'CSS' }, { name: 'Sass' }, { name: 'React' }, { name: 'Next.js' }, { name: 'Tailwind CSS' }, { name: 'jQuery' }, { name: 'Vite' }, { name: 'Storybook' }] },
+  { label: 'フロントエンド', kind: 'chips', items: [{ name: 'TypeScript' }, { name: 'JavaScript' }, { name: 'HTML' }, { name: 'CSS' }, { name: 'Sass' }, { name: 'React' }, { name: 'Next.js' }, { name: 'Tailwind CSS' }, { name: 'TanStack Query', mono: 'T' }, { name: 'jQuery' }, { name: 'Vite' }, { name: 'Storybook' }] },
   { label: 'DB', kind: 'chips', items: [{ name: 'MySQL', mono: 'M' }, { name: 'Supabase' }] },
   { label: 'テスト・品質', kind: 'chips', items: [{ name: 'RSpec', mono: 'R' }, { name: 'Vitest' }, { name: 'Playwright', mono: 'P' }, { name: 'Autify', mono: 'A' }, { name: 'RuboCop' }, { name: 'ESLint' }, { name: 'Prettier' }] },
   { label: 'インフラ', kind: 'chips', items: [{ name: 'AWS' }, { name: 'Vercel' }, { name: 'GitHub Pages' }] },
@@ -103,10 +103,12 @@ export const jobs: Job[] = [
     end: null,
     about: 'ISMS認証の取得・運用を支援するSaaSの自社開発',
     achievements: [
-      '2・3名の開発メンバーとともに新規機能開発をリードし、タスクの割り振り・進捗管理・コードレビューを担当',
-      'アーカイブ・復元機能や操作履歴機能などを、要件定義からリリースまで一貫して開発',
+      '2・3名の開発メンバーとともに新規機能開発をリードし、ロードマップの設計からタスクの割り振り・進捗管理・コードレビューまでを担当',
+      'アーカイブ・復元、拡張項目、操作履歴などの機能を、要件定義からリリース・運用まで一貫して開発',
       '[[16]]万件規模のレコードを扱う処理を改善し、1分半でタイムアウトしていたところを[[5]]秒に短縮',
-      'テスト体制を整備したほか、新メンバーのメンターや採用（カジュアル面談・一次面接）も担当',
+      'テストと運用監視の体制を整備し、Claude CodeやCursorなどのAIツールを活用した開発の生産性向上にも貢献',
+      'メンターとして新メンバーのオンボーディングを設計し、チームの立ち上げを支援。採用（カジュアル面談・一次面接）も担当',
+      'ユーザーインタビューや顧客理解の勉強会の主催、テックブログの執筆やイベント登壇による採用広報にも取り組む',
     ],
     tech: ['Ruby on Rails', 'TypeScript', 'React', 'RSpec', 'Vitest', 'Playwright', 'Datadog', 'Rollbar'],
   },
@@ -134,10 +136,11 @@ export const jobs: Job[] = [
     end: '2026-09',
     about: '大手企業向けセキュリティサービスの開発（フロントエンド中心）',
     achievements: [
-      'APIの型定義とクライアントの自動生成を軸に、モックAPIの実装から本番APIとの結合までを主導',
-      '検索条件の多い画面を設計・実装し、E2Eテストで主要シナリオを自動化',
+      'Orvalによる型定義・APIクライアントの自動生成を軸に、モックAPI（MSW）の実装から本番APIとの結合までを主導',
+      '検索条件の多い画面を設計・実装し、nuqsで条件をURLと同期。TanStack Queryでデータのキャッシュ・再取得も最適化',
+      'PlaywrightによるE2Eテストで主要シナリオを自動化',
     ],
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Playwright'],
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Playwright'],
   },
   {
     id: 'job-hr',
@@ -181,10 +184,10 @@ export const jobs: Job[] = [
     chartEnd: '2025-01',
     about: '研究者向けの購買・在庫管理SaaSの開発',
     achievements: [
-      '機能追加・UI改善・バグ修正・テスト実装まで一貫して担当',
+      'セールスやカスタマーサクセスと連携し、機能追加・UI改善・バグ修正を、要件定義から実装・テスト・運用まで一貫して担当',
       'EC2のメモリリーク対応、Lambdaの言語バージョン移行、RDS / Glue / Athenaを使ったデータ抽出など、インフラ・運用の改善',
-      'E2Eテストの自動化と、監視体制の整備',
-      'ISMS認証の取得に向けて社内のセキュリティ統制を整備し、取得に貢献。資格手当制度も提案',
+      'AutifyによるE2Eテストの自動化と、New Relicによる監視体制の整備',
+      'ISMS認証の取得に向けて社内のセキュリティ統制を整備し、取得に貢献。資格手当制度の提案やCoffee Chatの推進も担当',
     ],
     tech: ['Ruby on Rails', 'React', 'AWS', 'Autify', 'New Relic'],
   },
