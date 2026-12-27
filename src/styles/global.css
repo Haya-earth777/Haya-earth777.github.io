@@ -205,7 +205,7 @@
   section { padding: 14px 0 !important; gap: 8px !important; }
   main li, main dl > div, header dl > div { break-inside: avoid; }
   h2 { break-after: avoid; }
-  header dl { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  header dl { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   header dl > div { padding: 10px 12px !important; }
   main ol > li, main dl > div { padding-top: 10px !important; padding-bottom: 10px !important; }
   /* 年表の右端の「現在」が切れないようにする */

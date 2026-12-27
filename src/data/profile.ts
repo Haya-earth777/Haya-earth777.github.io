@@ -29,7 +29,7 @@ export const profile = {
 /** 活動の一覧の下に出す、ほかの記事へのリンク */
 export const moreArticles = { label: 'Zennの記事一覧', url: 'https://zenn.dev/haya_tech' } as const;
 
-/** 紹介文の下に並べる、ひと目で伝えたい実績 */
+/** 紹介文の下に並べる、ひと目で伝えたい担当領域 */
 export interface Highlight {
   label: string;
   value: string;
@@ -38,9 +38,8 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   { label: '開発リード', value: '要件定義 〜 運用', text: '新規機能の設計・進捗管理・レビュー' },
-  { label: '性能改善', value: '1分半 → 5秒', text: 'タイムアウトしていた16万件の処理' },
-  { label: 'AI機能の実装', value: 'URL取り込み・画像生成', text: 'Anthropic API・Gemini API' },
-  { label: '採用・育成', value: '面談 〜 メンター', text: '一次面接、オンボーディングの設計' },
+  { label: 'AI', value: '開発での活用・機能の実装', text: 'Claude Codeなどで開発し、AIのAPIを使う機能も実装' },
+  { label: '採用・育成', value: 'カジュアル面談・面接', text: '面談を数多く担当。メンターや受け入れの設計も' },
 ];
 
 export interface Social extends Brand {
@@ -125,7 +124,7 @@ export const jobs: Job[] = [
       'アーカイブ・復元、拡張項目、操作履歴などの機能を、要件定義からリリース・運用まで一貫して開発',
       '[[16]]万件規模のレコードを扱う処理を改善し、1分半でタイムアウトしていたところを[[5]]秒に短縮',
       'テストと運用監視の体制を整備し、Claude CodeやCursorなどのAIツールを活用した開発の生産性向上にも貢献',
-      'メンターとして新メンバーのオンボーディングを設計し、チームの立ち上げを支援。採用（カジュアル面談・一次面接）も担当',
+      'メンターとして新メンバーのオンボーディングを設計し、チームの立ち上げを支援。採用（カジュアル面談・面接）も担当',
       'ユーザーインタビューや顧客理解の勉強会の主催、テックブログの執筆やイベント登壇による採用広報にも取り組む',
     ],
     tech: ['Ruby on Rails', 'TypeScript', 'React', 'RSpec', 'Vitest', 'Playwright', 'Datadog', 'Rollbar'],
