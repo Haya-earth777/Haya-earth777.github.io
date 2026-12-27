@@ -26,6 +26,20 @@ export const profile = {
   email: 'haya.earth777.dev@gmail.com',
 } as const;
 
+/** 紹介文の下に並べる、ひと目で伝えたい実績 */
+export interface Highlight {
+  label: string;
+  value: string;
+  text: string;
+}
+
+export const highlights: Highlight[] = [
+  { label: '実務経験', value: '約4年', text: '本業はSaaS企業2社、副業は4件' },
+  { label: '開発リード', value: '2・3名', text: '新規機能を要件定義から担当' },
+  { label: '処理の高速化', value: '5秒', text: '1分半で止まっていた16万件の処理' },
+  { label: 'AI機能の実装', value: '2件', text: 'Anthropic APIとGemini APIを利用' },
+];
+
 export interface Social extends Brand {
   url: string;
 }
@@ -50,13 +64,14 @@ export const skills: SkillRow[] = [
   { label: 'テスト・品質', kind: 'chips', items: [{ name: 'RSpec', mono: 'R' }, { name: 'Vitest' }, { name: 'Playwright', mono: 'P' }, { name: 'Autify', mono: 'A' }, { name: 'RuboCop' }, { name: 'ESLint' }, { name: 'Prettier' }] },
   { label: 'インフラ', kind: 'chips', items: [{ name: 'AWS' }, { name: 'Vercel' }, { name: 'GitHub Pages' }] },
   { label: '運用・監視', kind: 'chips', items: [{ name: 'New Relic' }, { name: 'Datadog' }, { name: 'Rollbar', mono: 'R' }] },
+  { label: 'AI機能の実装', kind: 'chips', items: [{ name: 'Anthropic API', mono: 'A' }, { name: 'Gemini API', mono: 'G' }] },
   {
     label: 'AIツール', kind: 'chips',
     items: [{ name: 'Cursor', mono: 'C' }, { name: 'Devin', mono: 'D' }, { name: 'Claude Code' }, { name: 'Codex' }, { name: 'ChatGPT' }, { name: 'Gemini' }, { name: 'CodeRabbit', mono: 'C' }, { name: 'Orca', mono: 'O' }, { name: 'Aqua Voice', mono: 'A' }],
   },
   {
     label: '開発ツール', kind: 'chips',
-    items: [{ name: 'GitHub' }, { name: 'GitHub Actions' }, { name: 'Docker' }, { name: 'Slack', mono: 'S' }, { name: 'Notion' }, { name: 'Figma' }, { name: 'Miro' }, { name: 'Jira' }, { name: 'VS Code', mono: 'V' }, { name: 'Postman' }, { name: 'Google Workspace', mono: 'G' }],
+    items: [{ name: 'GitHub' }, { name: 'GitHub Actions' }, { name: 'Dependabot', mono: 'D' }, { name: 'Docker' }, { name: 'Figma' }],
   },
   { label: 'マネジメント', kind: 'tags', items: ['タスク・進捗管理', 'コードレビュー', 'メンタリング・オンボーディング', '採用（カジュアル面談・面接）'] },
   {
@@ -123,8 +138,10 @@ export const jobs: Job[] = [
     about: '素材技術と企業のニーズをAIでマッチングするWebサービスの新規開発',
     achievements: [
       'リリース間もないプロダクトに、ただ一人のエンジニアとして参画し、フルスタックで機能開発を担当',
+      'Anthropic APIを使ったURLからの情報取り込み機能と、Gemini APIを使った画像生成機能を実装',
+      '脆弱性への対応、Dependabotの更新への対応、バージョンアップなど、保守も担当',
     ],
-    tech: ['Next.js', 'TypeScript', 'Supabase', 'Vercel'],
+    tech: ['Next.js', 'TypeScript', 'Supabase', 'Vercel', 'Anthropic API', 'Gemini API'],
   },
   {
     id: 'job-soc',
@@ -195,19 +212,6 @@ export const jobs: Job[] = [
 
 /** 年表の範囲（この年の1月から、4年分） */
 export const chartStartYear = 2023;
-
-export interface Strength {
-  icon: LineIcon;
-  title: string;
-  text: string;
-}
-
-export const strengths: Strength[] = [
-  { icon: 'loop', title: '実装しながら、開発メンバーをまとめる', text: '自分でも実装を進めながら、開発メンバーへのタスクの割り振りや進捗管理、コードレビューを担当しています。メンバーが詰まったときは一緒に手を動かしてサポートし、期日までに確実にリリースできるよう進めています。' },
-  { icon: 'compass', title: 'ユーザーとドメインを理解して作る', text: '要件定義や設計の段階から関わり、ユーザーの使い方や業務の流れを理解したうえで仕様を決めることを大切にしています。セールスやカスタマーサクセスと話し合って顧客の課題を要件に落とし込むほか、ドメイン理解を深める勉強会も主催してきました。' },
-  { icon: 'sparkles', title: 'AIや新しい技術を取り入れる', text: 'Claude CodeやCursorなどのAIツールを日々の開発で活用し、生産性を高める工夫を続けています。副業では本業と異なる技術スタックの現場にも参加し、新しい技術を吸収してきました。' },
-  { icon: 'users', title: '信頼関係を築き、組織づくりにも関わる', text: '部署を越えた懇親会やCoffee Chatを企画・主催し、職種を問わず話しやすい関係づくりに取り組んでいます。テックブログの運営やテックイベントへの参加の推進、採用面接にも携わり、心理的安全性の高い組織づくりを大切にしています。' },
-];
 
 export interface Activity {
   /** 年月（"2026-06"）か年だけ（"2024"）。表示は年ごとにまとめ、新しい順に自動で並ぶ（月は並び順にだけ使う） */
