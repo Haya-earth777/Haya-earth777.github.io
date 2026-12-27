@@ -9,15 +9,15 @@ import { join } from 'node:path';
 type Og = { title?: string; image?: string };
 const ogFile = join(process.cwd(), 'src', 'data', 'og.json');
 const og: Record<string, Og> = existsSync(ogFile) ? JSON.parse(readFileSync(ogFile, 'utf8')) : {};
-const ogImage = (url: string) => {
-  const image = og[url]?.image;
+const ogImage = (a: Activity & { url: string }) => {
+  const image = a.image ?? og[a.url]?.image;
   return image && existsSync(join(process.cwd(), 'public', image)) ? image : undefined;
 };
-// カードのタイトル。取得できなかったときと、X（「名前 (@ID) on X」）やこのサイト（「Haya」）のように
+// カードのタイトル。取得できなかったときと、X（「名前 (@ID) on X」）や GitHub（リポジトリ名）のように
 // タイトルだけでは中身が分からないものは、活動の名前を使う
 const ogTitle = (a: Activity & { url: string }) => {
   const host = new URL(a.url).hostname;
-  if (host === 'x.com' || host === 'twitter.com' || a.url.startsWith(Astro.site?.toString() ?? '')) return a.title;
+  if (host === 'x.com' || host === 'twitter.com' || host === 'github.com') return a.title;
   return og[a.url]?.title ?? a.title;
 };
 
@@ -58,8 +58,8 @@ const arrow = 'w-9 h-9 rounded-full border border-line bg-transparent text-fg gr
         {picks.map((a, i) => (
           <li class:list={['flex-none w-[260px] snap-start sp:w-[240px]', slideIn[Math.min(i, slideIn.length - 1)]]}>
             <a class="spot h-full grid grid-rows-[auto_1fr] rounded-xl border border-line bg-card overflow-hidden" href={a.url} target="_blank" rel="noopener noreferrer" draggable="false">
-              <span class="relative aspect-[1.91/1] bg-accent-soft text-accent grid place-items-center">{ogImage(a.url)
-                ? <img class="absolute inset-0 w-full h-full object-cover" src={ogImage(a.url)} alt="" loading="lazy" decoding="async" draggable="false" />
+              <span class="relative aspect-[1.91/1] bg-accent-soft text-accent grid place-items-center">{ogImage(a)
+                ? <img class="absolute inset-0 w-full h-full object-cover" src={ogImage(a)} alt="" loading="lazy" decoding="async" draggable="false" />
                 : <svg class="ic w-6 h-6" aria-hidden="true"><use href="#i-link" /></svg>}</span>
               <span class="grid content-start gap-1 p-3.5 leading-[1.5]">
                 <span class="inline-flex items-center gap-[5px] text-[12px] font-bold text-accent"><svg class="ic w-[13px] h-[13px] [--ic-stroke:2]" aria-hidden="true"><use href={`#i-${a.kind.icon}`} /></svg>{a.kind.label}・{a.when.slice(0, 4)}</span>

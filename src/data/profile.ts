@@ -213,6 +213,8 @@ export interface Activity {
   title: string;
   /** 記事やイベントのページ。あれば活動の上の「ピックアップ」にカードで並べる（画像とタイトルはビルド時に取得） */
   url?: string;
+  /** カードに使う画像（public/ からのパス）。省くとリンク先の OGP 画像を使う */
+  image?: string;
   text?: string;
 }
 
@@ -224,7 +226,7 @@ const kinds = {
 } as const satisfies Record<string, Activity['kind']>;
 
 export const activities: Activity[] = [
-  { when: '2026-10', kind: kinds.make, title: '自己紹介サイトを制作', text: 'Astro・TypeScript・Tailwind CSSで構築し、GitHub ActionsでGitHub Pagesに自動デプロイ。View Transitions APIなど新しいブラウザ機能も活用', url: 'https://haya-earth777.github.io/' },
+  { when: '2026', kind: kinds.make, title: '自己紹介サイトを制作', text: 'Astro・TypeScript・Tailwind CSSで構築し、GitHub ActionsでGitHub Pagesに自動デプロイ。View Transitions APIなど新しいブラウザ機能も活用', url: 'https://github.com/Haya-earth777/Haya-earth777.github.io', image: 'og.png' },
   { when: '2026-06', kind: kinds.talk, title: 'エンジニア向けの共催イベントに登壇', text: 'AI活用やフルリモートでの働き方について発表', url: 'https://note.com/secure_navi/n/n34f072153f64' },
   { when: '2024', kind: kinds.write, title: 'Qiitaのトレンドランキングで2位', text: 'コミュニケーションをテーマにした記事が[[120]]以上のいいねを獲得', url: 'https://qiita.com/Haya_earth777/items/cbf8a832a31d3c2b29b6' },
   { when: '2025', kind: kinds.interview, title: 'フルリモートで働くエンジニアとしてインタビュー記事に掲載', text: 'フルリモートでの働き方について回答', url: 'https://note.com/dear_ixora4308/n/n39611eac4a98' },

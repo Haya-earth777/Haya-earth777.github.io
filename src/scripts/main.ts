@@ -193,8 +193,10 @@ if (!reduce && finePointer && 'IntersectionObserver' in window) {
         const el = en.target as HTMLElement;
         cio.unobserve(el);
         const to = Number(el.dataset.count);
-        const start = performance.now();
+        // 開始時刻は最初のフレームの時刻にする（performance.now() だとフレームの時刻より後になり、マイナスの数字が出ることがある）
+        let start: number | undefined;
         const tick = (t: number) => {
+          start ??= t;
           const k = Math.min((t - start) / 1200, 1);
           el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
           if (k < 1) requestAnimationFrame(tick);
