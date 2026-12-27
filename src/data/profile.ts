@@ -26,6 +26,9 @@ export const profile = {
   email: 'haya.earth777.dev@gmail.com',
 } as const;
 
+/** 活動の一覧の下に出す、ほかの記事へのリンク */
+export const moreArticles = { label: 'Zennの記事一覧', url: 'https://zenn.dev/haya_tech' } as const;
+
 /** 紹介文の下に並べる、ひと目で伝えたい実績 */
 export interface Highlight {
   label: string;
@@ -231,6 +234,9 @@ const kinds = {
 export const activities: Activity[] = [
   { when: '2026', kind: kinds.make, title: '自己紹介サイトを制作', text: 'Astro・TypeScript・Tailwind CSSで構築し、GitHub ActionsでGitHub Pagesに自動デプロイ。View Transitions APIなど新しいブラウザ機能も活用', url: 'https://github.com/Haya-earth777/Haya-earth777.github.io', image: 'og.png' },
   { when: '2026-06', kind: kinds.talk, title: 'エンジニア向けの共催イベントに登壇', text: 'AI活用やフルリモートでの働き方について発表', url: 'https://note.com/secure_navi/n/n34f072153f64' },
+  { when: '2026-04', kind: kinds.write, title: 'タイムアウトする画面の処理時間を約80%短縮した方法をZennで紹介', text: 'JOINの分離や不要なデータ取得の削減を、AIでの分析と検証を繰り返しながら進めた記事', url: 'https://zenn.dev/securenavi_tech/articles/ai-performance-tuning' },
+  { when: '2025-06', kind: kinds.write, title: 'エンジニアが顧客理解を深める取り組みをZennで紹介', text: 'ユーザーインタビューへの同席や、商談を題材にした勉強会についての記事', url: 'https://zenn.dev/securenavi_tech/articles/36414c796b6a10' },
+  { when: '2025-06', kind: kinds.write, title: 'フルリモートでのオンボーディングをZennで紹介', text: 'メンター制度や資料づくりなど、新メンバーを支える仕組みについての記事', url: 'https://zenn.dev/securenavi_tech/articles/5bd78efa406f8e' },
   { when: '2024', kind: kinds.write, title: 'Qiitaのトレンドランキングで2位', text: 'コミュニケーションをテーマにした記事が[[120]]以上のいいねを獲得', url: 'https://qiita.com/Haya_earth777/items/cbf8a832a31d3c2b29b6' },
   { when: '2025', kind: kinds.interview, title: 'フルリモートで働くエンジニアとしてインタビュー記事に掲載', text: 'フルリモートでの働き方について回答', url: 'https://note.com/dear_ixora4308/n/n39611eac4a98' },
   { when: '2024', kind: kinds.talk, title: 'エンジニアコミュニティのイベントでLT', text: 'Ruby技術者認定試験Silverの取得について発表', url: 'https://progaku.connpass.com/event/325129/' },

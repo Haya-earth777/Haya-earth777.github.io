@@ -347,3 +347,18 @@ if ('IntersectionObserver' in window) {
     }, { threshold: 0.9 }).observe(footer);
   }
 }
+
+// 印刷・PDF 保存。スクロールしないと出ない要素や数え上げ中の数字を、印刷の前に最終形にする（見た目は global.css の @media print）
+const showAll = () => {
+  document.querySelectorAll<HTMLElement>('.pre').forEach((el) => el.classList.remove('pre'));
+  document.querySelectorAll<HTMLElement>('.count').forEach((el) => (el.textContent = el.dataset.count ?? el.textContent));
+  document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => (img.loading = 'eager'));
+};
+addEventListener('beforeprint', showAll);
+document.getElementById('print-btn')?.addEventListener('click', async () => {
+  showAll();
+  // 画像の読み込みを待つ（遅いときは 3 秒で打ち切る）
+  const loaded = Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
+  await Promise.race([loaded, new Promise((r) => setTimeout(r, 3000))]);
+  print();
+});

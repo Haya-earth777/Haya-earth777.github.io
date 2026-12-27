@@ -1,5 +1,5 @@
 ---
-import { activities, type Activity } from '../data/profile';
+import { activities, moreArticles, type Activity } from '../data/profile';
 import SectionHead from './SectionHead.astro';
 import { splitCount } from '../lib/count';
 import { existsSync, readFileSync } from 'node:fs';
@@ -53,5 +53,6 @@ sorted.forEach((a) => add(a.when.slice(0, 4), a));
       </li>
     ))}
   </ol>
+  <p class="m-0 pt-5 border-t border-line text-[14px] print:hidden" data-reveal><a class="font-bold underline underline-offset-4 decoration-line fine:hover:decoration-fg" href={moreArticles.url} target="_blank" rel="noopener noreferrer">{moreArticles.label}<i class="not-italic inline-block ml-1 text-[13px] text-muted" aria-hidden="true">↗</i></a></p>
   </div>
 </section>

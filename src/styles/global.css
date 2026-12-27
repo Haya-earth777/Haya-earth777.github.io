@@ -170,3 +170,33 @@
 @keyframes drift { to { translate: -6vw 0; opacity: .35; } }
 @keyframes flash { 0%, 40% { background: var(--color-accent-soft); } }
 @keyframes themeSpin { from { transform: rotate(-120deg) scale(.4); opacity: 0; } }
+
+/* 印刷・PDF 保存。A4 に収まりやすいように余白を詰め、テーマに関係なく明るい色で出す */
+@media print {
+  @page { size: A4; margin: 12mm 13mm; }
+  :root, :root[data-theme] {
+    --color-bg: #fff !important; --color-fg: #121212 !important; --color-muted: #55554f !important;
+    --color-line: #d5d3cc !important; --color-accent: #2f6b4f !important; --color-accent-soft: #e3ece6 !important; --color-card: #fff !important;
+    color-scheme: light !important;
+  }
+  *, *::before, *::after { animation: none !important; transition: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  [data-reveal], .pre, .reveal, .enter { opacity: 1 !important; transform: none !important; }
+  .bar { transform: none !important; }
+  .draw-t::before, .draw-b::after, .cursor, .progress, footer { display: none !important; }
+  body { zoom: .8; padding: 0 !important; font-size: 12px !important; line-height: 1.65 !important; }
+  header { padding: 0 0 20px !important; gap: 16px !important; }
+  #name { font-size: 48px !important; }
+  section { padding: 14px 0 !important; gap: 8px !important; }
+  main li, main dl > div, header dl > div { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  header dl { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  header dl > div { padding: 10px 12px !important; }
+  main ol > li, main dl > div { padding-top: 10px !important; padding-bottom: 10px !important; }
+  /* 年表の右端の「現在」が切れないようにする */
+  [role="img"]:has(.bar) { margin-bottom: 16px !important; padding-right: 14px; }
+  /* 活動は画像を小さくして行を詰める */
+  [aria-labelledby="h-acts"] ol ul { gap: 8px !important; }
+  [aria-labelledby="h-acts"] .group\/l { grid-template-columns: 104px minmax(0, 1fr) !important; gap: 14px !important; }
+  /* 紙では要らないもの */
+  [aria-labelledby="h-likes"], #copy-state { display: none !important; }
+}
