@@ -211,9 +211,9 @@ export interface Activity {
   when: YearMonth | `${number}`;
   kind: { label: string; icon: LineIcon };
   title: string;
-  /** 記事やイベントのページ。あれば活動の上の「ピックアップ」にカードで並べる（画像とタイトルはビルド時に取得） */
+  /** 記事やイベントのページ。一覧からリンクし、画像（OGP）をビルド時に取得して並べる */
   url?: string;
-  /** カードに使う画像（public/ からのパス）。省くとリンク先の OGP 画像を使う */
+  /** 一覧に出す画像（public/ からのパス）。省くとリンク先の OGP 画像を使う */
   image?: string;
   text?: string;
 }
