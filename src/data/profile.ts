@@ -177,7 +177,7 @@ export const jobs: Job[] = [
     achievements: [
       'RailsのViewで1画面に長く並んでいた入力フォームを、全[[18]]ステップに分けてReactで作り直し、順番に入力できる形に改善',
       '似た構造の入力画面を共通の部品にまとめ、開発中のコードを約4,000行削減',
-      '選択肢のデータ構造を見直し、データベースの変更からAPI・画面・PDFの出力まで一貫して対応',
+      'スキルの入力欄を、カテゴリとサービスの2段階で選べる形に改修。データベースの変更からAPI・画面・PDFの出力まで一貫して対応',
       'これらを含む大型の機能改修[[3]]件の開発を完了',
     ],
     tech: ['Ruby on Rails', 'React', 'React Hook Form', 'MUI', 'Tailwind CSS', 'PostgreSQL', 'RSpec', 'Docker'],
