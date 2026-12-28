@@ -58,7 +58,7 @@ export type SkillRow =
 
 export const skills: SkillRow[] = [
   { label: 'バックエンド', kind: 'chips', items: [{ name: 'Ruby' }, { name: 'Ruby on Rails' }, { name: 'TypeScript' }] },
-  { label: 'フロントエンド', kind: 'chips', items: [{ name: 'TypeScript' }, { name: 'JavaScript' }, { name: 'HTML' }, { name: 'CSS' }, { name: 'Sass' }, { name: 'React' }, { name: 'Next.js' }, { name: 'Tailwind CSS' }, { name: 'TanStack Query', mono: 'T' }, { name: 'TanStack Form', mono: 'T' }, { name: 'nuqs', mono: 'n' }, { name: 'Jotai', mono: 'J' }, { name: 'i18next', mono: 'i' }, { name: 'Orval', mono: 'O' }, { name: 'Zod', mono: 'Z' }, { name: 'jQuery' }, { name: 'Vite' }, { name: 'Storybook' }] },
+  { label: 'フロントエンド', kind: 'chips', items: [{ name: 'TypeScript' }, { name: 'JavaScript' }, { name: 'HTML' }, { name: 'CSS' }, { name: 'Sass' }, { name: 'React' }, { name: 'Next.js' }, { name: 'Tailwind CSS' }, { name: 'TanStack Query', mono: 'T' }, { name: 'TanStack Form', mono: 'T' }, { name: 'React Hook Form', mono: 'R' }, { name: 'MUI', mono: 'M' }, { name: 'nuqs', mono: 'n' }, { name: 'Jotai', mono: 'J' }, { name: 'i18next', mono: 'i' }, { name: 'Orval', mono: 'O' }, { name: 'Zod', mono: 'Z' }, { name: 'jQuery' }, { name: 'Vite' }, { name: 'Storybook' }] },
   { label: 'DB', kind: 'chips', items: [{ name: 'MySQL', mono: 'M' }, { name: 'PostgreSQL', mono: 'P' }, { name: 'Supabase' }] },
   { label: 'テスト・品質', kind: 'chips', items: [{ name: 'RSpec', mono: 'R' }, { name: 'Vitest' }, { name: 'Testing Library', mono: 'T' }, { name: 'MSW', mono: 'M' }, { name: 'Playwright', mono: 'P' }, { name: 'Autify', mono: 'A' }, { name: 'RuboCop' }, { name: 'ESLint' }, { name: 'Prettier' }, { name: 'Biome', mono: 'B' }] },
   { label: 'インフラ', kind: 'chips', items: [{ name: 'AWS' }, { name: 'Vercel' }, { name: 'GitHub Pages' }] },
@@ -175,10 +175,12 @@ export const jobs: Job[] = [
     end: '2025-06',
     about: 'スキルシートを自動作成するSaaSの機能開発',
     achievements: [
-      'RailsのViewで作られていた全18ステップの入力フォームをReactで作り直し、画面遷移も簡略化して入力体験を改善',
-      '大型機能3件を契約期間内にリリース',
+      'RailsのViewで1画面に長く並んでいた入力フォームを、全[[18]]ステップに分けてReactで作り直し、順番に入力できる形に改善',
+      '似た構造の入力画面を共通の部品にまとめ、開発中のコードを約4,000行削減',
+      '選択肢のデータ構造を見直し、データベースの変更からAPI・画面・PDFの出力まで一貫して対応',
+      'これらを含む大型の機能改修[[3]]件の開発を完了',
     ],
-    tech: ['Ruby on Rails', 'React'],
+    tech: ['Ruby on Rails', 'React', 'React Hook Form', 'MUI', 'Tailwind CSS', 'PostgreSQL', 'RSpec', 'Docker'],
   },
   {
     id: 'job-dx',
