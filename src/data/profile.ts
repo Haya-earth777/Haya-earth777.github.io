@@ -58,9 +58,9 @@ export type SkillRow =
 
 export const skills: SkillRow[] = [
   { label: 'バックエンド', kind: 'chips', items: [{ name: 'Ruby' }, { name: 'Ruby on Rails' }, { name: 'TypeScript' }] },
-  { label: 'フロントエンド', kind: 'chips', items: [{ name: 'TypeScript' }, { name: 'JavaScript' }, { name: 'HTML' }, { name: 'CSS' }, { name: 'Sass' }, { name: 'React' }, { name: 'Next.js' }, { name: 'Tailwind CSS' }, { name: 'TanStack Query', mono: 'T' }, { name: 'Zod', mono: 'Z' }, { name: 'jQuery' }, { name: 'Vite' }, { name: 'Storybook' }] },
+  { label: 'フロントエンド', kind: 'chips', items: [{ name: 'TypeScript' }, { name: 'JavaScript' }, { name: 'HTML' }, { name: 'CSS' }, { name: 'Sass' }, { name: 'React' }, { name: 'Next.js' }, { name: 'Tailwind CSS' }, { name: 'TanStack Query', mono: 'T' }, { name: 'TanStack Form', mono: 'T' }, { name: 'nuqs', mono: 'n' }, { name: 'Jotai', mono: 'J' }, { name: 'i18next', mono: 'i' }, { name: 'Orval', mono: 'O' }, { name: 'Zod', mono: 'Z' }, { name: 'jQuery' }, { name: 'Vite' }, { name: 'Storybook' }] },
   { label: 'DB', kind: 'chips', items: [{ name: 'MySQL', mono: 'M' }, { name: 'PostgreSQL', mono: 'P' }, { name: 'Supabase' }] },
-  { label: 'テスト・品質', kind: 'chips', items: [{ name: 'RSpec', mono: 'R' }, { name: 'Vitest' }, { name: 'Playwright', mono: 'P' }, { name: 'Autify', mono: 'A' }, { name: 'RuboCop' }, { name: 'ESLint' }, { name: 'Prettier' }, { name: 'Biome', mono: 'B' }] },
+  { label: 'テスト・品質', kind: 'chips', items: [{ name: 'RSpec', mono: 'R' }, { name: 'Vitest' }, { name: 'Testing Library', mono: 'T' }, { name: 'MSW', mono: 'M' }, { name: 'Playwright', mono: 'P' }, { name: 'Autify', mono: 'A' }, { name: 'RuboCop' }, { name: 'ESLint' }, { name: 'Prettier' }, { name: 'Biome', mono: 'B' }] },
   { label: 'インフラ', kind: 'chips', items: [{ name: 'AWS' }, { name: 'Vercel' }, { name: 'GitHub Pages' }] },
   { label: '運用・監視', kind: 'chips', items: [{ name: 'New Relic' }, { name: 'Datadog' }, { name: 'Rollbar', mono: 'R' }] },
   { label: 'AI機能の実装', kind: 'chips', items: [{ name: 'Anthropic API', mono: 'A' }, { name: 'Gemini API', mono: 'G' }] },
@@ -147,7 +147,7 @@ export const jobs: Job[] = [
     tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zod', 'Supabase', 'PostgreSQL', 'Vercel', 'Vitest', 'Biome', 'GitHub Actions', 'Dependabot', 'Anthropic API', 'Gemini API', 'Claude Code', 'Claude Design'],
   },
   {
-    id: 'job-soc',
+    id: 'job-front',
     company: '自社開発・受託開発を行うIT企業',
     short: 'セキュリティサービス',
     role: 'フルスタックエンジニア（業務委託）',
@@ -156,11 +156,14 @@ export const jobs: Job[] = [
     end: '2026-09',
     about: '大手企業向けセキュリティサービスの開発（フロントエンド中心）',
     achievements: [
-      'Orvalによる型定義・APIクライアントの自動生成を軸に、モックAPI（MSW）の実装から本番APIとの結合までを主導',
-      '検索条件の多い画面を設計・実装し、nuqsで条件をURLと同期。TanStack Queryでデータのキャッシュ・再取得も最適化',
-      'PlaywrightによるE2Eテストで主要シナリオを自動化',
+      '画面の設計・実装、APIとの結合、テストを担当。約1年2か月で[[113]]本のPRに携わる',
+      'PlaywrightによるE2Eテストの拡充に取り組み、チーム全体で約30件から[[100]]件以上に増やして、主要な画面の動作確認を自動化',
+      '一覧と詳細を並べて見られる画面を実装。表示幅をドラッグとキーボードで変えられる部品を自作し、アクセシビリティにも対応',
+      '編集中の内容が失われるのを防ぐため、ブラウザ標準の離脱イベントでは検知できない「戻る」の操作にも対応した確認の仕組みを、Next.jsで実装',
+      '検索・絞り込みの処理を共通の部品にまとめ、複数の画面に展開。検索条件はnuqsでURLと同期',
+      'モックAPI（MSW）で先に画面を作り、Orvalで生成した型とAPIクライアントを使って本番のAPIと結合',
     ],
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Playwright'],
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'TanStack Form', 'nuqs', 'Jotai', 'i18next', 'Orval', 'MSW', 'Playwright', 'Vitest', 'Testing Library', 'Storybook', 'Biome', 'GitHub Actions', 'Cursor', 'Claude'],
   },
   {
     id: 'job-hr',
