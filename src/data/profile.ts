@@ -58,15 +58,15 @@ export type SkillRow =
 
 export const skills: SkillRow[] = [
   { label: 'バックエンド', kind: 'chips', items: [{ name: 'Ruby' }, { name: 'Ruby on Rails' }, { name: 'TypeScript' }] },
-  { label: 'フロントエンド', kind: 'chips', items: [{ name: 'TypeScript' }, { name: 'JavaScript' }, { name: 'HTML' }, { name: 'CSS' }, { name: 'Sass' }, { name: 'React' }, { name: 'Next.js' }, { name: 'Tailwind CSS' }, { name: 'TanStack Query', mono: 'T' }, { name: 'jQuery' }, { name: 'Vite' }, { name: 'Storybook' }] },
-  { label: 'DB', kind: 'chips', items: [{ name: 'MySQL', mono: 'M' }, { name: 'Supabase' }] },
-  { label: 'テスト・品質', kind: 'chips', items: [{ name: 'RSpec', mono: 'R' }, { name: 'Vitest' }, { name: 'Playwright', mono: 'P' }, { name: 'Autify', mono: 'A' }, { name: 'RuboCop' }, { name: 'ESLint' }, { name: 'Prettier' }] },
+  { label: 'フロントエンド', kind: 'chips', items: [{ name: 'TypeScript' }, { name: 'JavaScript' }, { name: 'HTML' }, { name: 'CSS' }, { name: 'Sass' }, { name: 'React' }, { name: 'Next.js' }, { name: 'Tailwind CSS' }, { name: 'TanStack Query', mono: 'T' }, { name: 'Zod', mono: 'Z' }, { name: 'jQuery' }, { name: 'Vite' }, { name: 'Storybook' }] },
+  { label: 'DB', kind: 'chips', items: [{ name: 'MySQL', mono: 'M' }, { name: 'PostgreSQL', mono: 'P' }, { name: 'Supabase' }] },
+  { label: 'テスト・品質', kind: 'chips', items: [{ name: 'RSpec', mono: 'R' }, { name: 'Vitest' }, { name: 'Playwright', mono: 'P' }, { name: 'Autify', mono: 'A' }, { name: 'RuboCop' }, { name: 'ESLint' }, { name: 'Prettier' }, { name: 'Biome', mono: 'B' }] },
   { label: 'インフラ', kind: 'chips', items: [{ name: 'AWS' }, { name: 'Vercel' }, { name: 'GitHub Pages' }] },
   { label: '運用・監視', kind: 'chips', items: [{ name: 'New Relic' }, { name: 'Datadog' }, { name: 'Rollbar', mono: 'R' }] },
   { label: 'AI機能の実装', kind: 'chips', items: [{ name: 'Anthropic API', mono: 'A' }, { name: 'Gemini API', mono: 'G' }] },
   {
     label: 'AIツール', kind: 'chips',
-    items: [{ name: 'Cursor', mono: 'C' }, { name: 'Devin', mono: 'D' }, { name: 'Claude Code' }, { name: 'Codex' }, { name: 'ChatGPT' }, { name: 'Gemini' }, { name: 'CodeRabbit', mono: 'C' }, { name: 'Orca', mono: 'O' }, { name: 'Aqua Voice', mono: 'A' }],
+    items: [{ name: 'Cursor', mono: 'C' }, { name: 'Devin', mono: 'D' }, { name: 'Claude Code' }, { name: 'Claude Design', mono: 'C' }, { name: 'Codex' }, { name: 'ChatGPT' }, { name: 'Gemini' }, { name: 'CodeRabbit', mono: 'C' }, { name: 'Orca', mono: 'O' }, { name: 'Aqua Voice', mono: 'A' }],
   },
   {
     label: '開発ツール', kind: 'chips',
@@ -120,12 +120,12 @@ export const jobs: Job[] = [
       '新規機能開発のリードとして、仕様策定・設計からタスクの割り振り・進捗管理・コードレビューまでを担当。部門の改編に合わせて権限などをまとめて移せる機能を、約[[40]]本のPRに分けて段階的に反映し、予定どおり不具合なしでリリース',
       '[[16]]万件規模のレコードを扱う処理を改善し、1分半でタイムアウトしていたところを[[5]]秒に短縮。約7万件の一覧画面も、本番環境で25秒から6秒に短縮。ログの分析で重いAPIを特定し、本番と同じ規模のデータで遅さを再現したうえで、JOINの分離や2段階クエリでSQLを改善',
       'アーカイブ・復元機能では、仕様の判断・進捗管理・レビューを担当。リリース後の振り返り会を自ら提案して司会し、そこで決めたPRの分け方のルールを次の開発で実践',
-      '操作履歴、1万件以上を想定したエクスポートの非同期化、CSVでの一括登録などの機能を、設計から実装・リリース・運用まで一貫して開発',
+      '操作履歴、Amazon SQSを使ったエクスポートの非同期化（1万件以上を想定）、CSVでの一括登録などの機能を、設計から実装・リリース・運用まで一貫して開発',
       'リリースノートの作成と社内への告知を自動化。Claude CodeやCursorなどのAIツールも活用し、開発の生産性向上に貢献',
       'メンターとして新メンバーを支援し、受け入れの内容を見直してオンボーディング期間を5日から4日に短縮。採用では書類選考、[[10]]回以上のカジュアル面談、面接を担当',
       '入社前に自社サービスのユーザーとしてISMS認証を取得した経験を活かし、社内勉強会を主催。テックブログの執筆やイベント登壇による採用広報にも取り組む',
     ],
-    tech: ['Ruby on Rails', 'TypeScript', 'React', 'MySQL', 'RSpec', 'Vitest', 'Playwright', 'GitHub Actions', 'Datadog', 'Rollbar'],
+    tech: ['Ruby', 'Ruby on Rails', 'TypeScript', 'React', 'MySQL', 'AWS', 'RSpec', 'Vitest', 'Playwright', 'GitHub Actions', 'Datadog', 'Rollbar', 'Claude Code', 'Claude Design', 'Cursor', 'Devin', 'CodeRabbit'],
   },
   {
     id: 'job-ai',
@@ -137,13 +137,14 @@ export const jobs: Job[] = [
     end: null,
     about: '素材技術と企業のニーズをAIでマッチングするWebサービスの新規開発',
     achievements: [
-      '開発の中心として、企画をタスクに分けるところから設計・実装・テスト・リリースまでを担当。参画から約2か月で[[81]]本のPRをマージし、本番リリースを10回担当',
+      'ただ一人のエンジニアとして開発をすべて担い、企画をタスクに分けるところから設計・実装・テスト・リリースまでを担当。参画から約2か月で[[81]]本のPRをマージし、本番リリースを10回担当',
       'PDFの資料やURLをAnthropic APIで読み取り、素材の紹介ページの下書きとQ&Aを作る機能を開発。手入力で行っていたページ作成を、資料から下書きを作る流れに置き換えた',
       'Gemini APIを使った素材画像の生成機能を開発。資料やWebページの写真から素材の見た目を読み取って画像に反映し、候補から選べるようにした。キャッチコピーの提案機能も追加',
       '素材の入力画面を全面的に作り直し。約[[20]]本のPRに分けて共通の土台から順に実装し、切り替え後に古い画面のコード約3,500行を削除',
-      'テストファイルを[[75]]件追加したほか、セキュリティ点検への対応や依存パッケージの更新など、保守も担当',
+      '外部URLを取得する処理へのSSRF（サーバーサイドリクエストフォージェリ）対策、ログインの試行回数やメール送信の回数の制限、アップロードするファイルの検査、資料に含まれる個人情報の自動削除など、セキュリティ対策を実施',
+      'テストファイルを[[75]]件追加したほか、脆弱性のある依存パッケージの更新など、保守も担当',
     ],
-    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vitest', 'Vercel', 'GitHub Actions', 'Anthropic API', 'Gemini API'],
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zod', 'Supabase', 'PostgreSQL', 'Vercel', 'Vitest', 'Biome', 'GitHub Actions', 'Dependabot', 'Anthropic API', 'Gemini API', 'Claude Code', 'Claude Design'],
   },
   {
     id: 'job-soc',
