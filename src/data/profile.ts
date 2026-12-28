@@ -137,11 +137,13 @@ export const jobs: Job[] = [
     end: null,
     about: '素材技術と企業のニーズをAIでマッチングするWebサービスの新規開発',
     achievements: [
-      'リリース間もないプロダクトに、ただ一人のエンジニアとして参画し、フルスタックで機能開発を担当',
-      'Anthropic APIを使ったURLからの情報取り込み機能と、Gemini APIを使った画像生成機能を実装',
-      '脆弱性への対応、Dependabotの更新への対応、バージョンアップなど、保守も担当',
+      '開発の中心として、企画をタスクに分けるところから設計・実装・テスト・リリースまでを担当。参画から約2か月で[[81]]本のPRをマージし、本番リリースを10回担当',
+      'PDFの資料やURLをAnthropic APIで読み取り、素材の紹介ページの下書きとQ&Aを作る機能を開発。手入力で行っていたページ作成を、資料から下書きを作る流れに置き換えた',
+      'Gemini APIを使った素材画像の生成機能を開発。資料やWebページの写真から素材の見た目を読み取って画像に反映し、候補から選べるようにした。キャッチコピーの提案機能も追加',
+      '素材の入力画面を全面的に作り直し。約[[20]]本のPRに分けて共通の土台から順に実装し、切り替え後に古い画面のコード約3,500行を削除',
+      'テストファイルを[[75]]件追加したほか、セキュリティ点検への対応や依存パッケージの更新など、保守も担当',
     ],
-    tech: ['Next.js', 'TypeScript', 'Supabase', 'Vercel', 'Anthropic API', 'Gemini API'],
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vitest', 'Vercel', 'GitHub Actions', 'Anthropic API', 'Gemini API'],
   },
   {
     id: 'job-soc',
