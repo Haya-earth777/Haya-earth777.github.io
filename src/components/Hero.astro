@@ -1,5 +1,5 @@
 ---
-import { highlights, profile, socials } from '../data/profile';
+import { profile, socials } from '../data/profile';
 import { brandIcons } from '../data/icons';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -55,13 +55,5 @@ const bioLines = profile.bio.split(/(?<=。)/);
       </div>
       <p class="m-0 text-[15.5px] max-w-[32em] animate-[fadeUp_.8s_var(--ease-soft)_.65s_both]">{bioLines.map((line) => <span class="block">{line}</span>)}</p>
     </div>
-    <dl class="m-0 grid grid-cols-[repeat(3,minmax(0,1fr))] gap-3 sp:grid-cols-[minmax(0,1fr)] sp:gap-2.5 animate-[fadeUp_.8s_var(--ease-soft)_.75s_both]">
-      {highlights.map((h) => (
-        <div class="rounded-xl border border-line bg-card p-4 sp:p-3.5">
-          <dt class="text-[12.5px] font-bold text-accent">{h.label}</dt>
-          <dd class="m-0 mt-1"><b class="block text-[18px] font-bold leading-[1.45] [word-break:keep-all] sp:text-[17px]">{h.value}</b><span class="block mt-1 text-[12.5px] leading-[1.6] text-muted">{h.text}</span></dd>
-        </div>
-      ))}
-    </dl>
   </header>
 </div>

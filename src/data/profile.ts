@@ -22,22 +22,9 @@ export const profile = {
   initials: 'H',
   title: 'フルスタックエンジニア',
   location: '東京都在住',
-  bio: 'フルスタックのWebエンジニアです。要件定義・設計から運用保守までを担当し、現在は新規機能開発のリードとして、開発メンバーのマネジメントも行っています。開発以外では、メンターや採用面接、テックブログの執筆や登壇にも取り組んできました。役者・ナレーター志望から、公的機関での勤務を経て、独学でエンジニアになりました。',
+  bio: 'SaaSの新規機能開発をリードしているWebエンジニアです。ユーザーや社内の声をもとに仕様を決めるところから、開発・運用まで担当しています。16万件規模の処理を1分半から5秒に短縮するなど、性能改善にも取り組んできました。副業では、生成AIを使った機能をエンジニア1名の体制で開発しています。採用にも携わり、書類選考から一次面接までを担当しています。役者・ナレーター志望から公的機関での勤務を経て、独学でエンジニアになりました。',
   email: 'haya.earth777.dev@gmail.com',
 } as const;
-
-/** 紹介文の下に並べる、ひと目で伝えたい担当領域 */
-export interface Highlight {
-  label: string;
-  value: string;
-  text: string;
-}
-
-export const highlights: Highlight[] = [
-  { label: '開発リード', value: '要件定義 〜 運用', text: 'フィードバックをもとに仕様を決め、割り振りからレビューまで担当' },
-  { label: 'AI', value: '開発での活用・機能の実装', text: 'Claude Codeなどで開発し、AIのAPIを使う機能も実装' },
-  { label: '採用・育成', value: '書類選考 〜 面接', text: 'カジュアル面談は10回以上。メンターや受け入れの見直しも' },
-];
 
 export interface Social extends Brand {
   url: string;
